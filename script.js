@@ -63,8 +63,21 @@ function handleNumbers(numStr){
 }
 
 function handleOperator(oprStr){
+    // If there is no first number, ignore the operator click!
+    if (firstNumber === "") {
+        // EXCEPTION: If they type a minus sign first, treat it as a negative number!
+        if (oprStr === "-") {
+            firstNumber = "-";
+            updateDisplay();
+        }
+        return;
+    }
+
     if(firstNumber !== "" && secondNumber !== "" && operator !== ""){
         calculateExpression();
+        // If the division by zero error just cleared the slate,
+        // stop execution immediately and don't assign the new operator!
+        if (firstNumber === "") return;
     }
     
     operator = oprStr;

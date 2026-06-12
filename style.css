@@ -1,0 +1,79 @@
+* { 
+    padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    /* Centers the calculator perfectly on the screen */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #fff1e7; /* Soft gray desk background */
+    font-family: 'Arial', sans-serif; /* Cleaner font than Times New Roman */
+}
+
+.calculator-body {
+    max-width: 400px;
+    background-color: #333;
+    padding: 20px;
+    border-radius: 15px; /* Slightly rounder, hardware look */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); /* Gives it a 3D desk shadow */
+}
+
+.display {
+    width: 100%; /* Spans the full width of the container */
+    min-height: 80px;
+    background-color: #111; /* Even darker screen */
+    color: #4ade80; /* Classic digital green text, or change to 'white' */
+    text-align: right;
+    padding: 20px;
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+    border-radius: 8px; /* Rounds the screen itself */
+    word-wrap: break-word; /* Prevents giant numbers from breaking the box */
+}
+
+.calculator {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 10px; 
+}
+
+.calculator button {
+    padding: 20px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    border-radius: 8px;
+    border: none; /* Removes the clunky default border */
+    background-color: #f3f4f6; /* Soft white/gray numbers */
+    transition: all 0.1s; /* Makes the hover/click smooth */
+}
+
+/* The tactile click effects */
+.calculator button:hover {
+    background-color: #d1d5db;
+}
+.calculator button:active {
+    transform: scale(0.95); /* Actually shrinks the button slightly when clicked! */
+}
+
+/* Color coding the special buttons */
+.calculator button.operator {
+    background-color: #f97316; /* Bright Orange */
+    color: white;
+}
+.calculator button.operator:hover { background-color: #ea580c; }
+
+.calculator button.equal {
+    background-color: #3b82f6; /* Bright Blue */
+    color: white;
+}
+.calculator button.equal:hover { background-color: #2563eb; }
+
+.calculator button.clear {
+    background-color: #ef4444; /* Bright Red */
+    color: white;
+}
+.calculator button.clear:hover { background-color: #dc2626; }
